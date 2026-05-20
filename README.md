@@ -1,4 +1,4 @@
-# 📋 Premium Task Manager — Full-Stack MEAN Application
+# 📋 Task Manager — Full-Stack MEAN Application
 
 A modern, highly responsive, and beautifully designed full-stack **MEAN Stack** (MongoDB, Express, Angular, Node.js) Task Manager application. This project features a stunning glassmorphic UI, rich interactive micro-animations, optimistic UI state updates, priority-based classification, and fluid drag-and-drop task reordering.
 
