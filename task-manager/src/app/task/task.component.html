@@ -1,0 +1,80 @@
+<div class="main-container">
+  <header>
+    <h1>Task Manager</h1>
+    <p class="subtitle">Stay organized, stay productive</p>
+  </header>
+
+  <!-- Input Section -->
+  <div class="input-card glass-card">
+    <div class="input-group">
+      <input #title placeholder="Create a new task..." class="glass-input">
+      <select #priority class="glass-select">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
+      </select>
+      <button class="add-btn" (click)="addTask(title.value, priority.value); title.value='';">
+        <span>Add</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="list-container glass-card">
+    <div class="filters-section">
+      <div class="filter-chips">
+        <button (click)="filter='all'" [class.active]="filter==='all'">All</button>
+        <button (click)="filter='completed'" [class.active]="filter==='completed'">Completed</button>
+        <button (click)="filter='pending'" [class.active]="filter==='pending'">Pending</button>
+      </div>
+    </div>
+
+    <div class="task-list" cdkDropList (cdkDropListDropped)="drop($event)">
+      <div class="task-item" 
+           *ngFor="let task of filteredTasks" 
+           cdkDrag 
+           [attr.data-priority]="task.priority">
+        
+        <div class="task-content">
+          <div class="task-left">
+            <label class="checkbox-container">
+              <input type="checkbox" (change)="toggle(task)" [checked]="task.completed">
+              <span class="checkmark"></span>
+            </label>
+            
+            <ng-container *ngIf="!task.isEditing">
+              <span class="task-title" [class.done]="task.completed">{{task.title}}</span>
+            </ng-container>
+            
+            <ng-container *ngIf="task.isEditing">
+              <input [(ngModel)]="task.tempTitle" class="edit-input" (keyup.enter)="saveEdit(task)" (keyup.escape)="cancelEdit(task)">
+            </ng-container>
+          </div>
+
+          <div class="task-right">
+            <span class="priority-label">{{task.priority}}</span>
+            
+            <div class="action-buttons">
+              <ng-container *ngIf="!task.isEditing">
+                <button class="icon-btn edit-btn" (click)="edit(task)" title="Edit">
+                  <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20.71,7.04C21.1,6.65 21.1,6.02 20.71,5.63L18.37,3.29C17.98,2.9 17.35,2.9 16.96,3.29L15.12,5.12L18.87,8.87M3,17.25V21H6.75L17.81,9.93L14.06,6.18L3,17.25Z" /></svg>
+                </button>
+                <button class="icon-btn delete-btn" (click)="delete(task._id)" title="Delete">
+                  <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19,4H15.5L14.5,3H9.5L8.5,4H5V6H19V4M6,19A2,2 0 0,0 8,21H16A2,2 0 0,0 18,19V7H6V19Z" /></svg>
+                </button>
+              </ng-container>
+
+              <ng-container *ngIf="task.isEditing">
+                <button class="icon-btn save-btn" (click)="saveEdit(task)" title="Save">✅</button>
+                <button class="icon-btn cancel-btn" (click)="cancelEdit(task)" title="Cancel">❌</button>
+              </ng-container>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredTasks.length === 0">
+        <p>No tasks yet. Let's get started!</p>
+      </div>
+    </div>
+  </div>
+</div>
